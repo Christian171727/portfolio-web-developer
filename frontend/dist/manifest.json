@@ -1,0 +1,16 @@
+{
+  "name": "Portfolio MAMELSON",
+  "short_name": "Portfolio",
+  "description": "Portfolio de MAMELSON Jean Christian - Full Stack Web Developer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#C1121F",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
