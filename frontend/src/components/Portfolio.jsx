@@ -56,7 +56,7 @@ const Portfolio = () => {
       return imagePath;
     }
     
-    // Si c'est juste le nom du fichier (ex: royalboutique.png)
+    // Si c'est juste le nom du fichier (ex: gestion-employes.png)
     // On ajoute le chemin vers public/uploads/projects/
     return `/uploads/projects/${imagePath}`;
   };

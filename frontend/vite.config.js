@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  build: {
-    outDir: 'dist',
-    sourcemap: false
-  },
   server: {
     port: 5173,
-    host: true
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5001', // <-- Ovay ho 5001
+        changeOrigin: true,
+        secure: false
+      }
+    }
   }
 })

@@ -29,7 +29,7 @@ const Hero = () => {
               innovantes et performantes pour aider les entreprises à se démarquer.
             </p>
             <div className="hero-buttons animate-fadeInUp">
-              <a href="/cv.pdf" download className="btn-primary-custom">
+              <a href="/cv.png" download className="btn-primary-custom">
                 <i className="fas fa-download"></i> Télécharger CV
               </a>
               <button onClick={scrollToContact} className="btn-outline-custom">

@@ -13,6 +13,15 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Informations de contact
+  const contactInfo = {
+    phone: '+261 38 29 552 12',
+    phoneLink: '261382955212',
+    whatsapp: '261382955212',
+    email: 'mamelsonjeanchristian@gmail.com',
+    address: 'Antananarivo, Madagascar'
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -26,7 +35,6 @@ const Contact = () => {
     setLoading(true);
     setError('');
 
-    // Validation
     if (!formData.fullname || !formData.email || !formData.message) {
       setError('Veuillez remplir tous les champs obligatoires');
       setLoading(false);
@@ -36,11 +44,8 @@ const Contact = () => {
     try {
       console.log('📤 Envoi du message:', formData);
       
-      // Ampiasao mivantana axios
-      const response = await axios.post('http://localhost:5000/api/messages', formData, {
-        headers: {
-          'Content-Type': 'application/json'
-        }
+      const response = await axios.post('http://localhost:5001/api/messages', formData, {
+        headers: { 'Content-Type': 'application/json' }
       });
       
       console.log('📥 Réponse:', response.data);
@@ -58,16 +63,13 @@ const Contact = () => {
         setError(response.data.message || 'Erreur lors de l\'envoi');
       }
     } catch (error) {
-      console.error('❌ Erreur complète:', error);
+      console.error('❌ Erreur:', error);
       
       if (error.response) {
-        console.log('📥 Response error:', error.response.data);
         setError(error.response.data?.message || 'Erreur du serveur');
       } else if (error.request) {
-        console.log('📤 Pas de réponse du serveur');
-        setError('Impossible de contacter le serveur. Vérifiez que le backend est en cours d\'exécution sur http://localhost:5000');
+        setError('Impossible de contacter le serveur. Vérifiez que le backend est en cours d\'exécution sur http://localhost:5001');
       } else {
-        console.log('❌ Autre erreur:', error.message);
         setError('Une erreur est survenue. Veuillez réessayer.');
       }
     } finally {
@@ -88,31 +90,59 @@ const Contact = () => {
         <div className="row">
           <div className="col-lg-5">
             <div className="contact-info">
+              {/* Téléphone */}
               <div className="contact-info-item">
                 <div className="contact-info-icon">
                   <i className="fas fa-phone"></i>
                 </div>
                 <div>
                   <h5>Téléphone</h5>
-                  <p>+261 38 29 55 212</p>
+                  <a href={`tel:${contactInfo.phoneLink}`} className="contact-link">
+                    {contactInfo.phone}
+                  </a>
                 </div>
               </div>
+
+              {/* WhatsApp */}
+              <div className="contact-info-item">
+                <div className="contact-info-icon">
+                  <i className="fab fa-whatsapp"></i>
+                </div>
+                <div>
+                  <h5>WhatsApp</h5>
+                  <a 
+                    href={`https://wa.me/${contactInfo.whatsapp}`} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="whatsapp-link"
+                  >
+                    <i className="fab fa-whatsapp"></i> 
+                    <span>Discuter sur WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Email */}
               <div className="contact-info-item">
                 <div className="contact-info-icon">
                   <i className="fas fa-envelope"></i>
                 </div>
                 <div>
                   <h5>Email</h5>
-                  <p>mamelsonjeanchristian@gmail.com</p>
+                  <a href={`mailto:${contactInfo.email}`} className="contact-link">
+                    {contactInfo.email}
+                  </a>
                 </div>
               </div>
+
+              {/* Adresse */}
               <div className="contact-info-item">
                 <div className="contact-info-icon">
                   <i className="fas fa-map-marker-alt"></i>
                 </div>
                 <div>
                   <h5>Adresse</h5>
-                  <p>Antananarivo, Madagascar</p>
+                  <p>{contactInfo.address}</p>
                 </div>
               </div>
             </div>

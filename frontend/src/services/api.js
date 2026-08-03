@@ -78,7 +78,7 @@ api.interceptors.response.use(
 );
 
 // ============================================
-// SERVICES MESSAGES
+// SERVICES
 // ============================================
 
 export const messageService = {
@@ -93,10 +93,6 @@ export const messageService = {
   markAsRead: (id) => api.put(`/messages/${id}/read`),
   delete: (id) => api.delete(`/messages/${id}`)
 };
-
-// ============================================
-// AUTRES SERVICES
-// ============================================
 
 export const authService = {
   login: (credentials) => {

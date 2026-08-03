@@ -7,13 +7,13 @@ const fs = require('fs');
 dotenv.config();
 
 const app = express();
-const PORT = 5001; // <-- Ovay ho 5001
+const PORT = 5001;
 
 // ============================================
-// CORS
+// CORS - TSOTRA KOKOA
 // ============================================
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://127.0.0.1:5173'],
+    origin: '*',
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
