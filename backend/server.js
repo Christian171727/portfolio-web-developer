@@ -10,10 +10,13 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 // ============================================
-// CORS - TSOTRA KOKOA
+// CORS CONFIGURATION
 // ============================================
 app.use(cors({
-    origin: '*',
+    origin: [
+        "https://portfolio-web-developer-orcin.vercel.app",
+        "http://localhost:5173"
+    ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
@@ -26,6 +29,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ============================================
+// STATIC FILES (uploads)
+// ============================================
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+
+// ============================================
 // ROUTE HEALTH
 // ============================================
 app.get('/api/health', (req, res) => {
@@ -35,6 +44,7 @@ app.get('/api/health', (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+
 
 // ============================================
 // ROUTES
@@ -47,6 +57,7 @@ const messageRoutes = require('./routes/messageRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const experienceRoutes = require('./routes/experienceRoutes');
 
+
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/skills', skillRoutes);
@@ -54,6 +65,7 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/experiences', experienceRoutes);
+
 
 // ============================================
 // 404
@@ -65,23 +77,27 @@ app.use((req, res) => {
     });
 });
 
+
 // ============================================
-// ERREURS
+// ERRORS
 // ============================================
 app.use((err, req, res, next) => {
     console.error('❌ Erreur serveur:', err.stack);
+
     res.status(500).json({
         success: false,
         message: err.message || 'Erreur interne du serveur'
     });
 });
 
+
 // ============================================
-// DEMARRAGE
+// START SERVER
 // ============================================
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
-    console.log(`🔗 Health: http://localhost:${PORT}/api/health`);
+    console.log(`🚀 Serveur démarré sur le port ${PORT}`);
+    console.log(`🔗 Health: /api/health`);
 });
+
 
 module.exports = app;

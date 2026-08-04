@@ -1,0 +1,8 @@
+[33mcommit da4d88f6c6fd1bf9fbb7abb1b3d845f68e8a5b8b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Christian MAMELSON JEAN <mamelsonjeanchristian@gmail.com>
+Date:   Tue Aug 4 13:25:03 2026 +0300
+
+    Fix Vite permission on Vercel
+
+ frontend/package.json | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
