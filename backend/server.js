@@ -7,7 +7,7 @@ const fs = require('fs');
 dotenv.config();
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 // ============================================
 // CORS - TSOTRA KOKOA
